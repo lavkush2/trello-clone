@@ -10,7 +10,6 @@ import { Label } from './ui/Label';
 const AddTask = ({ onAdd, onCancel }) => {
   const [taskText, setTaskText] = useState('');
   const [selectedLabel, setSelectedLabel] = useState('');
-  const [isFocused, setIsFocused] = useState(false);
   const textareaRef = useRef(null);
   const darkMode = useStore((state) => state.darkMode);
   const labels = useStore((state) => state.labels);
@@ -18,7 +17,6 @@ const AddTask = ({ onAdd, onCancel }) => {
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.focus();
-      setIsFocused(true);
     }
   }, []);
 
@@ -53,9 +51,7 @@ const AddTask = ({ onAdd, onCancel }) => {
 
   const textareaClass = darkMode 
     ? 'bg-gray-700 text-gray-100 border-gray-600 focus:border-blue-400' 
-    : isFocused 
-      ? 'border-blue-400 bg-blue-50' 
-      : 'border-gray-300 bg-white';
+    : 'border-gray-300 bg-white focus:border-blue-400 focus:bg-blue-50';
 
   return (
     <div className={containerClass}>
@@ -65,8 +61,6 @@ const AddTask = ({ onAdd, onCancel }) => {
           value={taskText}
           onChange={(e) => setTaskText(e.target.value)}
           onKeyDown={handleKeyDown}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
           placeholder="Enter a title for this card..."
           className={textareaClass}
           rows={3}

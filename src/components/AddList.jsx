@@ -9,7 +9,6 @@ import { Input } from './ui/Input';
 const AddList = ({ onAdd }) => {
   const [isAdding, setIsAdding] = useState(false);
   const [listTitle, setListTitle] = useState('');
-  const [isFocused, setIsFocused] = useState(false);
   const darkMode = useStore((state) => state.darkMode);
 
   const handleSubmit = (e) => {
@@ -36,15 +35,11 @@ const AddList = ({ onAdd }) => {
             type="text"
             value={listTitle}
             onChange={(e) => setListTitle(e.target.value)}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
             placeholder="Enter list title..."
             className={`text-sm font-bold ${
               darkMode 
                 ? 'bg-gray-700 text-gray-100 border-gray-600 focus:border-blue-400' 
-                : isFocused 
-                  ? 'border-blue-400 bg-blue-50' 
-                  : 'border-gray-300 bg-white'
+                : 'border-gray-300 bg-white focus:border-blue-400 focus:bg-blue-50'
             }`}
             autoFocus
           />

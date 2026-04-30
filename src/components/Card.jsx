@@ -87,7 +87,6 @@ const Card = ({ card, onDelete, onUpdate }) => {
   const textClass = darkMode 
     ? card.completed ? "text-green-100 line-through" : "text-gray-100"
     : card.completed ? "text-green-800 line-through" : "text-gray-800";
-  const labelClass = darkMode ? "text-gray-400" : "text-gray-500";
 
   return (
     <div 

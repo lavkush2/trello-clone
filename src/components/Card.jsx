@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import useStore from '../store/useStore';
-import { Button } from './ui/Button';
 import { TextArea } from './ui/TextArea';
 import { Label } from './ui/Label';
 import { Priority } from './ui/Priority';
@@ -137,7 +136,7 @@ const Card = ({ card, onDelete, onUpdate }) => {
             <div className={`w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full animate-pulse ${
               card.completed ? 'bg-green-400' : 'bg-blue-400'
             }`}></div>
-            <span className={`text-xs font-medium ${labelClass}`}>
+            <span className={`text-xs font-medium ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
               {card.completed ? 'Completed' : 'Task'}
             </span>
           </div>

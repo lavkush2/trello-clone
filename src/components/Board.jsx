@@ -10,7 +10,6 @@ import { filterCardsBySearch } from '../utils/helpers';
 const Board = () => {
   const lists = useStore((state) => state.lists);
   const addList = useStore((state) => state.addList);
-  const moveCard = useStore((state) => state.moveCard);
   const darkMode = useStore((state) => state.darkMode);
   const searchTerm = useStore((state) => state.searchTerm);
 
